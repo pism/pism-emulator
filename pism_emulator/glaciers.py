@@ -463,7 +463,7 @@ def _speed_error(dtgt: xr.Dataset, ref: xr.DataArray) -> xr.DataArray | None:
     if not all(n in dtgt for n in names):
         return None
     vx, vy, ex, ey = (dtgt[n].squeeze(drop=True) for n in names)
-    speed = np.hypot(vx, vy)
+    speed = (vx**2 + vy**2) ** 0.5
     err = np.sqrt((vx * ex) ** 2 + (vy * ey) ** 2) / speed.where(speed > 0)
     # where the speed is 0, the speed error is the larger component error
     err = err.fillna(np.maximum(ex, ey))
